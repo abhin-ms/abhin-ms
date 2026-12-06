@@ -1,4 +1,4 @@
-name: Generate contribution snake
+name: Generate contribution graphics
 
 on:
   schedule:
@@ -11,21 +11,36 @@ permissions:
   contents: write
 
 jobs:
-  snake:
+  graphics:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
+      - uses: actions/checkout@v4
+
+      # 3D contribution skyline -> ./profile-3d-contrib/*.svg
+      - uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      # Snake eating the contribution grid -> ./dist/*.svg
       - uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake.svg?color_snake=#a65f00
-            dist/snake-dark.svg?palette=github-dark&color_snake=#f6b13a
+            dist/snake.svg?color_snake=#ff4fd8
+            dist/snake-dark.svg?palette=github-dark&color_snake=#3ef2ff&color_dots=#161b22,#0e4d64,#1b8fa8,#3ef2ff,#ff4fd8
 
+      - name: Collect outputs
+        run: |
+          mkdir -p dist/profile-3d-contrib
+          cp profile-3d-contrib/*.svg dist/profile-3d-contrib/
+
+      # Everything lands on the `output` branch, which README.md reads from
       - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
           build_dir: dist
-          commit_message: "chore: update snake"
+          commit_message: "chore: update contribution graphics"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
