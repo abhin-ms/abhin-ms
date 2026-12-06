@@ -4,7 +4,7 @@
 
 <img src="./assets/title-whoami.svg?v=3" width="100%" alt="whoami: the short version">
 
-<img src="./assets/terminal.svg?v=3" width="100%" alt="$ whoami: abhin: freelance dev, Loopstitch founder, professional tab hoarder $ git log --oneline -4: a1f3c9e  final fix; b72d0aa  final fix 2; c9e11f4  ok THIS one is final; d00dead  Revert "ok THIS one is final" $ estimate --task "small change": client said:  5 minutes $ sudo make chai --strong: [sudo] password for abhin: ********; brewing... productivity restored to 41% $ uptime: up since chai o'clock, load average: 2 deadlines, 1 chai, 0 sleep">
+<img src="./assets/terminal.svg?v=3" width="100%" alt="$ whoami: abhin: freelance dev, Loopstitch founder, professional tab hoarder $ git log --oneline -4: a1f3c9e  final fix; b72d0aa  final fix 2; c9e11f4  ok THIS one is final; d00dead  Revert &quot;ok THIS one is final&quot; $ estimate --task &quot;small change&quot;: client said:  5 minutes $ sudo make chai --strong: [sudo] password for abhin: ********; brewing... productivity restored to 41% $ uptime: up since chai o'clock, load average: 2 deadlines, 1 chai, 0 sleep">
 
 <img src="./assets/title-venture.svg?v=3" width="100%" alt="my venture: the thing I lose sleep over">
 

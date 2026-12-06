@@ -1102,8 +1102,12 @@ def quest(n, label):
 
 
 # ================================================================== README
+def attr(s):
+    return esc(s, {'"': "&quot;"})
+
+
 def pic(name, alt, width="100%", extra=""):
-    return f'<img src="./assets/{name}.svg?v={V}" width="{width}" alt="{esc(alt)}"{extra}>'
+    return f'<img src="./assets/{name}.svg?v={V}" width="{width}" alt="{attr(alt)}"{extra}>'
 
 
 def readme():
