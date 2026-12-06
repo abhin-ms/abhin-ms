@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # 3D contribution skyline -> ./profile-3d-contrib/*.svg
       - uses: yoshi389111/github-profile-3d-contrib@latest
@@ -31,16 +31,19 @@ jobs:
             dist/snake.svg?color_snake=#ff4fd8
             dist/snake-dark.svg?palette=github-dark&color_snake=#3ef2ff&color_dots=#161b22,#0e4d64,#1b8fa8,#3ef2ff,#ff4fd8
 
+      # dist/ is written by the snk container as root, so stage into a fresh folder
       - name: Collect outputs
         run: |
-          mkdir -p dist/profile-3d-contrib
-          cp profile-3d-contrib/*.svg dist/profile-3d-contrib/
+          mkdir -p out/profile-3d-contrib
+          cp dist/*.svg out/
+          cp profile-3d-contrib/*.svg out/profile-3d-contrib/
+          ls -R out
 
       # Everything lands on the `output` branch, which README.md reads from
       - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
-          build_dir: dist
+          build_dir: out
           commit_message: "chore: update contribution graphics"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
