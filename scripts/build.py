@@ -25,7 +25,7 @@ from fontTools.ttLib import TTFont
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
 FONTS = ROOT / "scripts" / "fonts"
-V = 3
+V = 4
 W = 900
 
 # ================================================================== CONTENT
@@ -44,13 +44,13 @@ TAGLINES = [
 ]
 
 TITLES = {
-    "whoami": ("01", "whoami", "the short version"),
-    "venture": ("02", "my venture", "the thing I lose sleep over"),
-    "shipped": ("03", "shipped for clients", "built, deployed, still running"),
-    "devlife": ("04", "dev life", "unfiltered, mostly true"),
-    "stack": ("05", "the stack", "tools in orbit"),
-    "skyline": ("06", "commit skyline", "my GitHub, in 3D"),
-    "hi": ("07", "say hi", "replies faster than my deploys"),
+    "whoami": ("01", "about me", "the short version"),
+    "venture": ("02", "my brand", "Loopstitch streetwear"),
+    "shipped": ("03", "work for clients", "built, deployed, still running"),
+    "devlife": ("04", "developer life", "the funny side"),
+    "stack": ("05", "tech I use", "tools I build with"),
+    "skyline": ("06", "my GitHub activity", "updated daily"),
+    "hi": ("07", "contact me", "I reply fast"),
 }
 
 TERMINAL = [
@@ -100,7 +100,7 @@ STACK = [
 QUESTS = [
     ("build", "get software built for my business"),
     ("tees", "get custom t-shirts printed"),
-    ("dev", "nerd out about the setup"),
+    ("dev", "see my tech setup"),
 ]
 
 ANSWERS = {
@@ -722,8 +722,8 @@ def venture():
 
     # copy
     cx0 = 470
-    b.append(f'{rr(cx0, 40, tw("MY BRAND", 12, 700, True) + 24, 26, 13)} fill="{C["magenta"]}" fill-opacity=".18"/>')
-    b.append(T(cx0 + 12, 58, "MY BRAND", 12, C["magenta"], 700, mono=True))
+    b.append(f'{rr(cx0, 40, tw("STREETWEAR", 12, 700, True) + 24, 26, 13)} fill="{C["magenta"]}" fill-opacity=".18"/>')
+    b.append(T(cx0 + 12, 58, "STREETWEAR", 12, C["magenta"], 700, mono=True))
     nm, nd = extruded(v["name"], cx0 + tw(v["name"], 58, 800) / 2, 132, 58, 8, C["text"], "#2a0b3a", C["magenta"], "vn", shine=True)
     d.append(nd)
     b.append(nm)
